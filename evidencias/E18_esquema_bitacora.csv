@@ -1,0 +1,17 @@
+campo,tipo/unidad,origen,ejemplo (paso 20)
+paso,entero (paso de simulación),Simulation.paso,20
+estado,texto (8 estados),_estado_operativo,REPLANIFICACION
+fila / col / z_m,celda / m,"Rover.pos, World3D.z",0 / 4 / 0.11
+s_proximidad_m / s_lidar_dz1 / s_pitch_deg,m / m / °,SensorSuite.leer + validar,6.543589235268582 / -10.207623616145803 / 2.353849220992883
+visibilidad,0–1,contexto de eventos,0.3
+bateria_pct / temp_int_c / salud_pct,% / °C / %,Physics,76.89 / 11.3 / 100.0
+rna_clase / rna_confianza,texto / 0–1,NeuralPerception.predecir,libre / 0.602
+p_libre / p_obstaculo / p_barranco,probabilidad 0–1,softmax RNA,0.602 / 0.398 / 0.0
+fz_distancia / fz_velocidad / fz_cautela,m / 0–1 / texto,FuzzyController.inferir,6.543589235268582 / 0.3062 / ALTA
+fz_reglas,lista de reglas activas,FuzzyController.inferir,R6|R7
+plan_n / plan_visitas / ga_fitness,entero / texto / adimensional,GeneticPlanner.resultado,3 / I2→S1→S3 / 0.268
+accion / velocidad,texto / 0–1,supervisor,detener / 0.0
+vetos / motivo,códigos de motivo,supervisor (_decidir),VETO_BORDE_LIDAR / VETO_BORDE_LIDAR
+resultado / eventos,texto,física / eventos, / tormenta (14)
+explicacion,texto legible,_decidir,"RNA: celda (1, 4) = libre (60%) · Difuso: v=0.31 (ALTA) por R6(0.59), R7(0.01) · AG: plan #2 ['I2', 'I1', 'S1', 'S3'] · Supervisor: VETO_BORDE_LIDAR (vetos: VETO_BORDE_LIDAR)"
+t_decision_ms,ms,time.perf_counter,206.46

@@ -1,0 +1,14 @@
+escenario,resultado observado,sin excepción no controlada
+Batería 0 %,"batería 0 %: estado final FRACASO, motivos ['BATERIA_AGOTADA']",True
+Batería 1 %,"batería 1 %: estado final MODO_SEGURO, motivos ['REFUGIO_INALCANZABLE_HIBERNAR_Y_RECARGAR']",True
+Refugio distante (batería 12 %),"rover a 24 celdas del refugio más cercano con 12 %: final REFUGIO, motivos ['REFUGIO_INALCANZABLE_HIBERNAR_Y_RECARGAR', 'AVANZAR_SEGUN_PLAN']",True
+"LIDAR = 0, NaN e ∞ en la validación","0.0: banderas [], crítico False | nan: banderas ['NAN_lidar_dz1'], crítico True | inf: banderas ['NAN_lidar_dz1'], crítico True",True
+Fallo de todos los sensores de percepción,"9 sensores en NaN: estados ['MODO_SEGURO'], acciones ['detener'], motivo SENSOR_CRITICO_LIDAR_MODO_SEGURO",True
+Barranco súbito frente al rover,"vetos ['VETO_PRECIPICIO_CONFIRMADO', 'VETO_BORDE_LIDAR', 'VETO_PENDIENTE', 'VETO_RNA_PELIGRO']; cayó: no (CA-02)",True
+Ausencia de ruta (rover encerrado),rover encerrado: ¿hay factible? False; violaciones ['SIN_CAMINO_A_REFUGIO'],True
+Mutación / cromosoma inválido,"reparar(([3,3,-1,99,'x'],[1,0])) → ([3, 0, 1, 2, 4, 5], [1, 0, 0, 0, 0, 0])",True
+Reglas difusas sin activación,"v=0.0, avisos ['FUZZY_SIN_REGLAS']",True
+Júpiter en modo ruedas,Júpiter es un planeta gigante sin superficie sólida accesible: un rover de ruedas no tiene dónde rodar. Use el modo 'sonda' (vehículo atmosf,True
+Configuraciones imposibles,población 1: rechazada (Población ≥ 2 y generaciones ≥ 1.) | política inexistente: rechazada (Política desconocida: xyz) | sonda en Marte: rechazada (En Marte ARES-X opera como rover de superficie. El modo sond),True
+Misma semilla y configuración,dos corridas semilla 42 escenario B: 196 filas × 37 columnas idénticas,True
+Eventos simultáneos,"meteorito+viento+sismo con 25 %: 30 pasos sin error, batería mínima 18.3 %",True
