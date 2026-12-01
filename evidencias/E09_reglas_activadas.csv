@@ -1,0 +1,3 @@
+id,regla,activacion,consecuente
+R7,R7: SI distancia es media Y riesgo es bajo Y pendiente es plana ENTONCES velocidad es moderada,0.5647,moderada
+R9,R9: SI bateria es alta Y pendiente es plana Y distancia es lejos Y riesgo es bajo ENTONCES velocidad es rapida,0.0353,rapida

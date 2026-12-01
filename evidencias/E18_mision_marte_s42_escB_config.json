@@ -1,0 +1,130 @@
+{
+  "version": "ARES-X v0.4 (3D · RNA + difuso + AG + supervisor · Centro de Control)",
+  "config": {
+    "planeta": "Marte",
+    "modo": "rover",
+    "tam": 20,
+    "semilla": 42,
+    "dificultad": "media",
+    "bateria_inicial": 80.0,
+    "max_pasos": 400,
+    "version": "ARES-X v0.4 (3D · RNA + difuso + AG + supervisor · Centro de Control)",
+    "politica": "hibrido",
+    "ga_pob": 40,
+    "ga_gen": 40
+  },
+  "eventos": [
+    {
+      "paso": 15,
+      "tipo": "tormenta",
+      "detalle": {
+        "duracion": 20
+      }
+    },
+    {
+      "paso": 30,
+      "tipo": "meteorito",
+      "detalle": {}
+    },
+    {
+      "paso": 45,
+      "tipo": "viento",
+      "detalle": {
+        "intensidad": 0.8,
+        "duracion": 25
+      }
+    }
+  ],
+  "resultado": {
+    "paso": 119,
+    "fila": 14,
+    "col": 13,
+    "z_m": -0.28,
+    "rumbo": "E",
+    "estado": "EXITO",
+    "accion": "avanzar",
+    "velocidad": 0.725,
+    "motivo": "AVANZAR_SEGUN_PLAN",
+    "vetos": "",
+    "resultado": "",
+    "explicacion": "RNA: celda (14, 13) = libre (98%) · Difuso: v=0.72 (BAJA) por R9(0.27), R11(0.23) · AG: plan #20 retorno · Supervisor: AVANZAR_SEGUN_PLAN",
+    "bateria_pct": 44.84,
+    "temp_int_c": 5.01,
+    "temp_ext_c": -80.0,
+    "salud_pct": 100.0,
+    "muestras": "I1|S1|S3",
+    "rna_clase": "libre",
+    "rna_confianza": 0.98,
+    "p_libre": 0.9805,
+    "p_obstaculo": 0.0195,
+    "p_barranco": 0.0,
+    "fz_distancia": 20.0,
+    "fz_velocidad": 0.7249,
+    "fz_reglas": "R9|R11",
+    "fz_cautela": "BAJA",
+    "plan_n": 20,
+    "plan_visitas": "",
+    "ga_fitness": -0.0366,
+    "eventos": "",
+    "visibilidad": 1.0,
+    "s_proximidad_m": 20.0,
+    "s_lidar_dz1": 0.3486676420582707,
+    "s_pitch_deg": 7.739727897086271,
+    "s_gas_o2_pct": 0.16703740337652556,
+    "s_gas_co2_pct": 93.43033987716731,
+    "o2_calibracion_pct": 92.0,
+    "t_decision_ms": 3.0
+  },
+  "metricas": {
+    "politica": "hibrido",
+    "semilla": 42,
+    "exito": true,
+    "cayo_barranco": false,
+    "vuelco": false,
+    "colisiones": 0,
+    "violaciones_seguridad": 0,
+    "vetos": 13,
+    "replanificaciones": 20,
+    "ciencia_pct": 61.111111111111114,
+    "muestras": 3,
+    "instrumentos": 1,
+    "bateria_final": 44.841017219380774,
+    "distancia_m": 241.9292369424242,
+    "pasos": 120,
+    "t_decision_ms": 69.48298292500492
+  },
+  "metricas_rna": {
+    "macro_F1_test": 0.968,
+    "recall_barranco_test": 0.998,
+    "ECE_test": 0.0054,
+    "mejor_epoca": 27,
+    "t_entrenamiento_s": 15.45
+  },
+  "semillas_rna": {
+    "train": [
+      1000,
+      1059
+    ],
+    "valid": [
+      1060,
+      1079
+    ],
+    "test": [
+      1080,
+      1099
+    ]
+  },
+  "escenario": "B",
+  "eventos_programados": {
+    "15": "tormenta",
+    "30": "meteorito",
+    "45": "viento"
+  },
+  "versiones": {
+    "python": "3.13.18",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.6.1",
+    "matplotlib": "3.10.0"
+  }
+}

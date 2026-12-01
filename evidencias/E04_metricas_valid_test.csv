@@ -1,0 +1,7 @@
+conjunto,modelo,n,accuracy,macro_F1,recall_barranco,precision_barranco,recall_obstaculo,ECE
+validación,Dummy (clase mayoritaria),2151,0.3719,0.1807,0.0,0.0,0.0,
+validación,Regla de umbral fijo,2151,0.8285,0.8346,0.9093,0.906,0.645,
+validación,RNA MLP 9-32-16-3,2151,0.9744,0.9769,1.0,0.9964,0.9575,0.012
+prueba,Dummy (clase mayoritaria),2140,0.3738,0.1814,0.0,0.0,0.0,
+prueba,Regla de umbral fijo,2140,0.8383,0.8449,0.9037,0.9121,0.6825,
+prueba,RNA MLP 9-32-16-3,2140,0.965,0.9684,0.9981,0.9963,0.9512,0.0054

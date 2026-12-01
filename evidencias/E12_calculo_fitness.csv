@@ -1,0 +1,9 @@
+término,valor normalizado,peso,signo,contribución
+ciencia,0.6111,1.0,+,0.6111
+distancia,0.4825,0.2,−,-0.0965
+energia,0.217,0.3,−,-0.0651
+riesgo,0.114,1.0,−,-0.114
+tiempo,0.3917,0.2,−,-0.0783
+penalización P,0.0,1.0,−,-0.0
+TOTAL (suma),,,,0.2572
+fitness reportado por el AG,,,,0.2572

@@ -1,0 +1,4 @@
+particion,mapas (semillas),n_mapas,filas,libre,obstaculo,barranco,planetas
+train,1000–1059,60,6427,2400,2399,1628,Marte/Mercurio/Tierra/Venus
+valid,1060–1079,20,2151,800,800,551,Marte/Mercurio/Tierra/Venus
+test,1080–1099,20,2140,800,800,540,Marte/Mercurio/Tierra/Venus

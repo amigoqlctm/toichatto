@@ -1,0 +1,33 @@
+digraph estados {
+  graph [rankdir=TB, fontname="DejaVu Sans", fontsize=12, labelloc=t, nodesep=0.5, ranksep=0.9,
+         label="Figura E-17 · Máquina de estados\ndisparadores implementados y [n×] transiciones observadas\n(20 misiones escenario B + corridas previas de §22)"];
+  node [style="rounded,filled", fontname="DejaVu Sans", fontsize=10];
+  edge [fontname="DejaVu Sans", fontsize=8, color="#444444"];
+  CONFIGURACION [shape=box, fillcolor="#e9ecef"];
+  EXPLORACION [shape=box, fillcolor="#bde0fe"];
+  ALERTA [shape=box, fillcolor="#f9c74f"];
+  REPLANIFICACION [shape=box, fillcolor="#bde0fe"];
+  REFUGIO [shape=box, fillcolor="#43aa8b"];
+  MODO_SEGURO [shape=box, fillcolor="#f8961e"];
+  EXITO [shape=doublecircle, fillcolor="#90be6d"];
+  FRACASO [shape=doublecircle, fillcolor="#e63946"];
+  ALERTA -> EXITO [label="[1×]", penwidth=1.0];
+  ALERTA -> EXPLORACION [label="condición despejada\n[109×]", penwidth=2.1];
+  ALERTA -> REPLANIFICACION [label="veto → nuevo plan\n[99×]", penwidth=2.0];
+  CONFIGURACION -> EXPLORACION [label="validar_modo OK\n[39×]", penwidth=1.4];
+  EXPLORACION -> ALERTA [label="veto, sismo, viento,\nRNA p>0,4, difuso detiene\n[210×]", penwidth=3.1];
+  EXPLORACION -> EXITO [label="en refugio y plan cumplido\n[22×]", penwidth=1.2];
+  EXPLORACION -> FRACASO [label="caída, vuelco, daño total\n[1×]", penwidth=1.0];
+  EXPLORACION -> MODO_SEGURO [label="térmico, LIDAR NaN,\nrefugio inalcanzable\n[2×]", penwidth=1.0];
+  EXPLORACION -> REFUGIO [label="batería < 1,3·retorno+4\no salud < 30\n[1×]", penwidth=1.0];
+  EXPLORACION -> REPLANIFICACION [label="objetivo alcanzado,\nveto, evento grave\n[441×]", penwidth=5.0];
+  MODO_SEGURO -> EXPLORACION [label="sensor reparado /\ntemperatura normal\n[1×]", penwidth=1.0];
+  MODO_SEGURO -> REFUGIO [label="energía suficiente para volver\n[no observada]", penwidth=1.0, style=dashed];
+  MODO_SEGURO -> REPLANIFICACION [label="[30×]", penwidth=1.3];
+  REFUGIO -> EXITO [label="en refugio y plan cumplido\n[1×]", penwidth=1.0];
+  REFUGIO -> FRACASO [label="batería 0 / tiempo agotado\n[no observada]", penwidth=1.0, style=dashed];
+  REFUGIO -> REPLANIFICACION [label="[1×]", penwidth=1.0];
+  REPLANIFICACION -> EXPLORACION [label="plan nuevo\n[531×]", penwidth=5.0];
+  REPLANIFICACION -> MODO_SEGURO [label="[31×]", penwidth=1.3];
+  REPLANIFICACION -> REFUGIO [label="[1×]", penwidth=1.0];
+}

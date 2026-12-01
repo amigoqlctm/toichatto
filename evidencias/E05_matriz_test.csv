@@ -1,0 +1,4 @@
+index,pred_libre,pred_obstaculo,pred_barranco
+real_libre,765,34,1
+real_obstaculo,38,761,1
+real_barranco,0,1,539

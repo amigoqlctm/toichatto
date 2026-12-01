@@ -1,0 +1,5 @@
+politica,semilla,exito,cayo_barranco,vuelco,colisiones,violaciones_seguridad,vetos,replanificaciones,ciencia_pct,muestras,instrumentos,bateria_final,distancia_m,pasos,t_decision_ms,escenario,t_mision_s
+hibrido,42,True,False,False,0,0,13,20,61.111,3,1,44.841,241.929,120,46.4,B,5.65
+sin_rna,42,True,False,False,0,0,8,17,86.111,5,2,24.773,468.854,209,27.705,B,5.87
+sin_difuso,42,True,False,False,0,0,9,17,75.0,4,2,50.903,261.878,125,35.976,B,4.57
+sin_ag,42,True,False,False,0,0,12,16,36.111,2,1,70.331,90.837,58,5.957,B,0.42

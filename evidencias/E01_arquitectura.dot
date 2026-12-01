@@ -1,0 +1,32 @@
+digraph ARES {
+  graph [rankdir=TB, fontname="DejaVu Sans", fontsize=13, nodesep=0.5, ranksep=0.45, labelloc=t,
+         label="Figura E-01 · Arquitectura híbrida ARES-X\nflujo de un paso de decisión (HybridSimulation.step)"];
+  node  [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=10, margin="0.15,0.08"];
+  edge  [fontname="DejaVu Sans", fontsize=8.5, color="#444444"];
+  mundo [label="Mundo 3D (World3D)\ncuadrícula 20×20, celdas de 5 m\nelevación, rocas, barrancos,\nsitios, refugios, eventos, día/noche", fillcolor="#e9c46a"];
+  sens  [label="Sensores + ruido (SensorSuite)\nproximidad, LIDAR dz1–3, IMU,\ntemperatura, gases, visibilidad", fillcolor="#f4a261"];
+  prep  [label="Validación / preprocesamiento\nNaN o ∞ → bandera + peor caso\nrecorte a rangos físicos", fillcolor="#f4a261"];
+  rna   [label="RNA · percepción\nMLP 9-32-16-3 (softmax)\nP(libre, obstáculo, barranco)", fillcolor="#90be6d"];
+  fz    [label="Lógica difusa · control\nMamdani, 12 reglas, centroide\nvelocidad 0–1 + cautela", fillcolor="#43aa8b"];
+  ag    [label="Algoritmo genético · plan\norden (viajero) + muestras (mochila)\ntramos con A* (laberinto)", fillcolor="#577590", fontcolor="white"];
+  sup   [label="Supervisor de seguridad\nprioridades fijas, vetos,\ncódigo de motivo", fillcolor="#e63946", fontcolor="white"];
+  fis   [label="Acción + física (Physics)\nmovimiento, energía,\ntemperatura, daño", fillcolor="#adb5bd"];
+  log   [label="Bitácora (MissionLogger)\nCSV + JSON por paso\nPanel / Centro de Control", fillcolor="#bde0fe"];
+  mundo -> sens [label="estado real"];
+  sens -> prep [label="lecturas crudas"];
+  prep -> rna [label="9 rasgos"];
+  prep -> fz [label="distancia, pendiente,\nbatería"];
+  rna -> fz [label="riesgo = P(obst)+P(barr)"];
+  rna -> ag [label="mapa de riesgo\n(costo A* y fitness)"];
+  rna -> sup [label="P(peligro), confianza"];
+  fz -> sup [label="velocidad propuesta"];
+  ag -> sup [label="siguiente celda del plan"];
+  sup -> ag [label="veto / evento grave\n→ replanificar", color="#e63946", fontcolor="#e63946", style=dashed];
+  sup -> fis [label="acción autorizada\n+ motivo"];
+  fis -> log [label="traza del paso"];
+  fis -> mundo [label="nuevo estado\n(posición, batería)", style=dashed];
+  {rank=same; mundo; sens; prep}
+  {rank=same; rna}
+  {rank=same; fz; ag}
+  {rank=same; fis; log}
+}

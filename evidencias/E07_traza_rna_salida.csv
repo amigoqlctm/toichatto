@@ -1,0 +1,2 @@
+paso,posición rover,celda evaluada,P(libre),P(obstaculo),P(barranco),clase,confianza,P(peligro)=P(obst)+P(barr),neuronas activas capa 1,velocidad difusa,reglas difusas,vetos supervisor,motivo,acción
+4,"(4,7)","(4, 6)",0.0,0.0,1.0,barranco,1.0,1.0,20/32,0.2184,R1|R2|R4,VETO_PRECIPICIO_CONFIRMADO|VETO_BORDE_LIDAR|VETO_PENDIENTE|VETO_RNA_PELIGRO,VETO_PRECIPICIO_CONFIRMADO,detener
