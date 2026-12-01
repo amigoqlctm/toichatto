@@ -1,4 +1,0 @@
-candidato,cromosoma (perm | bits),visitas,refugio,ciencia,distancia,energia,riesgo,tiempo,penalizacion,fitness,factible,motivo,masa_kg,energia_pct,celdas
-A,"[4, 1, 5, 3, 0, 2] | [1, 0, 1, 0, 0, 1]",I2→S1→S3,"(14, 13)",0.6111,0.4825,0.217,0.114,0.3917,0.0,0.2572,True,"cumple masa, energía y caminos",5.47,17.36,38
-B,"[1, 4, 3, 5, 0, 2] | [1, 0, 1, 1, 0, 1]",S4→I2→S1→S3,"(14, 13)",0.7222,0.7378,0.3316,0.1122,0.5833,0.0,0.2463,True,"cumple masa, energía y caminos",6.81,26.52,58
-C,"[5, 1, 3, 2, 0, 4] | [1, 0, 1, 0, 0, 1]",I2→S3→S1,"(14, 10)",0.6111,0.5217,0.2346,0.115,0.4167,0.0,0.2381,True,"cumple masa, energía y caminos",5.47,18.77,41

@@ -1,5 +1,0 @@
-caso,distancia,bateria,pendiente,riesgo,reglas activas,velocidad,cautela,fallback,avisos
-CA-05 distancia 10 m,10.0,36.0,14.0,0.3,R6|R8|R12,0.3,ALTA,False,
-CA-05 distancia 1 m,1.0,36.0,14.0,0.3,R1|R6|R12,0.2131,ALTA,False,
-Respaldo: todas las reglas desactivadas,10.0,36.0,14.0,0.3,,0.0,MAXIMA,True,FUZZY_SIN_REGLAS
-Entrada NaN (riesgo),10.0,36.0,14.0,1.0,R2|R8|R12,0.2131,ALTA,False,ENTRADA_NAN_riesgo_PEOR_CASO

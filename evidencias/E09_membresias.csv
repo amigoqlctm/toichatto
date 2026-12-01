@@ -1,5 +1,0 @@
-variable,valor,μ_cerca,μ_media,μ_lejos,μ_critica,μ_baja,μ_alta,μ_plana,μ_fuerte,μ_bajo,μ_medio,μ_alto
-distancia,10.176,0.0,0.565,0.035,,,,,,,,
-bateria,78.789,,,,0.0,0.0,1.0,,,,,
-pendiente,5.007,,0.0,,,,,0.999,0.0,,,
-riesgo,0.005,,,,,,,,,1.0,0.0,0.0
