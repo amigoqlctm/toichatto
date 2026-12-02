@@ -1,0 +1,6 @@
+caso,paso,presion_bar,limite_presion_bar,estado,accion,velocidad,motivo,fila,col
+nominal,0,0.006,0.02,REPLANIFICACION,avanzar,0.884,AVANZAR_SEGUN_PLAN,4,9
+umbral inclusivo,1,0.02,0.02,EXPLORACION,avanzar,0.881,AVANZAR_SEGUN_PLAN,4,8
+sobrepresión,2,0.021,0.02,MODO_SEGURO,detener,0.0,LIMITE_PRESION,4,8
+sin señal,3,,0.02,MODO_SEGURO,detener,0.0,SENSOR_CRITICO_BAROMETRO,4,8
+recuperación,4,0.006,0.02,EXPLORACION,avanzar,0.884,AVANZAR_SEGUN_PLAN,4,8

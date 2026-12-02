@@ -2070,6 +2070,9 @@ class HybridSimulation(Simulation):
         self.plan_info = {"n": self.n_replan, "motivo": self.motivo_replan, "visitas": ev["visitas"], "refugio": ev["refugio"],
                           "fitness": round(ev["fitness"], 4), "factible": ev["factible"], "energia_pct": ev["energia_pct"],
                           "t_s": round(dt, 3), "paso": self.paso}
+        self.plan_info["componentes"] = {k: ev[k] for k in ("ciencia", "distancia", "energia", "riesgo", "tiempo", "penalizacion")}
+        self.plan_info["pesos"] = dict(ga.pesos)
+        self.plan_info["ruta"] = [list(celda) for celda in self.plan]
         cands = [{"visitas": e["visitas"], "refugio": e["refugio"], "ruta": [list(x) for x in e["ruta"]],
                   **{k: e[k] for k in ("fitness", "ciencia", "distancia", "energia", "riesgo", "tiempo", "penalizacion", "factible")},
                   "violaciones": e["violaciones"]} for _, e in res["candidatos"][:3]]
@@ -2111,7 +2114,11 @@ class HybridSimulation(Simulation):
         vetos, codigo = [], None
         rna_out, fz, vel = None, None, 0.0
         d = _dir_entre(rv.pos, sig) if sig else None
-        lect = self.obs[d][0] if d else self.obs[rv.rumbo][0] if rv.rumbo in self.obs else next(iter(self.obs.values()))[0]
+        observacion = self.obs.get(d or rv.rumbo) or next(iter(self.obs.values()))
+        lect, band = observacion[:2]
+        presion = lect.get("presion_bar", np.nan)
+        # Umbral didáctico por perfil; la sonda admite cambios de presión con la altitud.
+        limite_bar = max(0.02, w.planeta.presion_bar * (8.0 if self.sonda else 1.5))
         if d:
             lect, band, crit, rna_out = self.obs[d]
             p_pel = rna_out.get("p_peligro") if rna_out else None
@@ -2141,6 +2148,10 @@ class HybridSimulation(Simulation):
         # ---- prioridades fijas ----
         if not (self.physics.TEMP_INT_MIN <= temp <= self.physics.temp_max):
             codigo, accion = "LIMITE_TERMICO_AISLAR_SUBSISTEMA", "detener"
+        elif not np.isfinite(presion) or "FUERA_RANGO_presion_bar" in band:
+            codigo, accion = "SENSOR_CRITICO_BAROMETRO", "detener"
+        elif presion > limite_bar:
+            codigo, accion = "LIMITE_PRESION", "detener"
         elif lidar_nan:
             codigo, accion = "SENSOR_CRITICO_LIDAR_MODO_SEGURO", "detener"
         elif c["sismo"] > 0.35:
@@ -2234,7 +2245,7 @@ class HybridSimulation(Simulation):
         partes.append(f"AG: plan #{self.n_replan} {self.plan_visitas or 'retorno'}")
         partes.append(f"Supervisor: {codigo}" + (f" (vetos: {', '.join(vetos)})" if vetos else ""))
         return {"accion": accion, "rumbo": d or rv.rumbo, "velocidad": round(vel if accion == "avanzar" else 0.0, 3),
-                "motivo": codigo, "vetos": vetos, "siguiente": sig, "rna": rna_out, "fuzzy": fz, "lect": lect,
+                "motivo": codigo, "vetos": vetos, "siguiente": sig, "limite_presion_bar": limite_bar, "rna": rna_out, "fuzzy": fz, "lect": lect,
                 "explicacion": " · ".join(partes)}
 
     # ======================= física =======================
@@ -2318,7 +2329,7 @@ class HybridSimulation(Simulation):
         # energía y temperatura
         de_dia = ph.es_de_dia(self.paso, c["noche_forzada"])
         t_ext = self._t_ext()
-        hiberna = dec["accion"] != "avanzar" and (self.inalcanzable or (dec["motivo"] or "").startswith(("LIMITE_TERMICO", "SENSOR_CRITICO")))
+        hiberna = dec["accion"] != "avanzar" and (self.inalcanzable or (dec["motivo"] or "").startswith(("LIMITE_TERMICO", "LIMITE_PRESION", "SENSOR_CRITICO")))
         if hiberna:
             consumo = 0.03                      # hibernación: solo electrónica mínima
         if t_ext < -30 and not self.sonda:
@@ -2364,7 +2375,7 @@ class HybridSimulation(Simulation):
 
     def _estado_operativo(self, dec):
         cod = dec["motivo"] or ""
-        if cod.startswith(("LIMITE_TERMICO", "SENSOR_CRITICO")) or cod.startswith("REFUGIO_INALCANZABLE"):
+        if cod.startswith(("LIMITE_TERMICO", "LIMITE_PRESION", "SENSOR_CRITICO")) or cod.startswith("REFUGIO_INALCANZABLE"):
             return "MODO_SEGURO"
         if self.modo_refugio:
             return "REFUGIO"
@@ -2395,6 +2406,7 @@ class HybridSimulation(Simulation):
         self._percibir()
         if self.necesita_replan:
             self._replanificar()
+        plan_propuesto = self.plan_info
         dec = self._decidir()
         if self.necesita_replan and dec["vetos"]:
             self._replanificar()
@@ -2416,6 +2428,13 @@ class HybridSimulation(Simulation):
                 "rna_clase": r.get("clase"), "rna_confianza": round(r.get("confianza") or 0, 3),
                 "p_libre": (r.get("probs") or {}).get("libre"), "p_obstaculo": (r.get("probs") or {}).get("obstaculo"),
                 "p_barranco": (r.get("probs") or {}).get("barranco"),
+                "presion_bar": lect.get("presion_bar"), "limite_presion_bar": dec["limite_presion_bar"],
+                "fz_membresias_json": json.dumps(fz.get("membresias", {}), ensure_ascii=False),
+                "plan_propuesto_n": plan_propuesto.get("n"),
+                "ruta_propuesta_json": json.dumps(plan_propuesto.get("ruta", [])),
+                "fitness_propuesto": plan_propuesto.get("fitness"),
+                "componentes_propuestos_json": json.dumps(plan_propuesto.get("componentes", {})),
+                "pesos_propuestos_json": json.dumps(plan_propuesto.get("pesos", {})),
                 "fz_distancia": (fz.get("entradas") or {}).get("distancia"), "fz_velocidad": fz.get("velocidad"),
                 "fz_reglas": "|".join(fz.get("reglas_activas", [])), "fz_cautela": fz.get("cautela"),
                 "plan_n": self.n_replan, "plan_visitas": "→".join(self.plan_visitas), "ga_fitness": self.plan_info.get("fitness"),

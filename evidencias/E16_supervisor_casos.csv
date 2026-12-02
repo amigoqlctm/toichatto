@@ -4,7 +4,7 @@ Roca nueva en la ruta (colisión evitada),proximidad + RNA (obstáculo),veto + r
 Batería inicial 0 %,batería ≤ 0 o energía de retorno > batería disponible,detener / declarar refugio inalcanzable e hibernar,BATERIA_AGOTADA,0.0,42; batería 0 %
 Batería inicial 3 %,batería ≤ 0 o energía de retorno > batería disponible,detener / declarar refugio inalcanzable e hibernar,REFUGIO_INALCANZABLE_HIBERNAR_Y_RECARGAR,0.0,42; batería 3 %
 Noche forzada + frío extremo (−70 °C),"temperatura interna fuera de [-40.0, 85.0] °C",aislar subsistema → MODO_SEGURO,LIMITE_TERMICO_AISLAR_SUBSISTEMA,7.0,"42; noche en paso 1, frío en paso 2"
-Límite de presión,No implementado como restricción dura (la presión solo se mide),—,No implementado,,—
+Límite de presión,"0,021 bar > 0,020 bar",detener → MODO_SEGURO,LIMITE_PRESION,2,42; verificación local complementaria en E16_prueba_presion.csv
 LIDAR con NaN,validar(): bandera NAN_lidar_dz1 (sensor crítico),no avanzar a ciegas → MODO_SEGURO,SENSOR_CRITICO_LIDAR_MODO_SEGURO,1.0,42; falla en paso 1
 Proximidad con NaN,RNA recibe NaN → RNA_ENTRADA_INVALIDA,"modo degradado v ≤ 0,25 (usa memoria de riesgo)",RNA_INVALIDA_MODO_DEGRADADO,1.0,42; falla en paso 1
 Meteorito + viento + sismo + batería 25 %,prioridades fijas (sismo antes que viento y vetos),prioridad determinista,SISMO_ESPERAR_Y_REMEDIR → VIENTO_LIMITA_VELOCIDAD,0.0,42; 3 eventos en el paso 0

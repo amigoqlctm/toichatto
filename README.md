@@ -105,3 +105,14 @@ documentarse en el informe técnico, como pide la sección 17 del enunciado.
 - Experimentos: semillas 100–119 en los escenarios A y B. En la prueba de repetición con semilla 42 y escenario B coincidieron las 120 filas y las 37 columnas comparadas. El tiempo de CPU se excluyó de la comparación.
 - Orden de ejecución: secciones 1 → 22 en orden (cada sección usa objetos de las anteriores). La sección 20 abre el panel y no es necesaria para la 21 y la 22.
 - Salidas: `experimentos_politicas.csv`, `mision_hibrida_marte_s42_*` y la carpeta `evidencias/` (también `evidencias.zip`).
+
+## Verificación complementaria de integración y seguridad
+
+La corrida de referencia en Colab conserva sus tiempos en E-22. La revisión local usó Python 3.12.16, NumPy 2.3.5, pandas 2.2.3 y scikit-learn 1.8.0.
+
+- Recorridos completos con semilla 42: 103 pasos con pesos de referencia y 48 con pesos modificados. [CSV E-15](evidencias/E15_trayectorias_ejecutadas.csv)
+- Verificación local en Marte: a 0,021 bar se detiene y a 0,006 bar reanuda el avance. [CSV E-16](evidencias/E16_prueba_presion.csv)
+- La verificación local amplía la traza a 46 columnas en los mismos 120 pasos. [CSV E-18](evidencias/E18_traza_ampliada.csv)
+- La repetición local coincidió en las métricas de misión de las 240 combinaciones de política, escenario y semilla. [CSV E-21](evidencias/E21_verificacion_local.csv)
+
+El límite superior de presión es un supuesto de simulación. El supervisor utiliza el mayor valor entre 0,020 bar y la presión de referencia del planeta multiplicada por 1,5 en modo rover u 8 en modo sonda. Una sobrepresión o un barómetro inválido ordenan detener el vehículo.
